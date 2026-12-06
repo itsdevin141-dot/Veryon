@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="veryon_perf_category">أداء Veryon</string>
+    <string name="veryon_dynamic_res_title">دقة ديناميكية (Dynamic Resolution Scaling)</string>
+    <string name="veryon_dynamic_res_desc">يراقب الـ FPS لحظياً: يخفض دقة العرض إذا نزل تحت الهدف ويرجعها إذا في مساحة. إعداد نسبة الدقة عندك يُستخدم كحد أقصى.</string>
+    <string name="veryon_frame_pacing_title">تنظيم الفريمات (Frame Pacing)</string>
+    <string name="veryon_frame_pacing_desc">يعرض الفريمات بإيقاع متساوٍ بدل ما يعرضها فور جاهزيتها، فيقلل التقطيع حتى لو متوسط الـ FPS ما تغير. يضيف تأخيراً بسيطاً بالميلي ثانية.</string>
+    <string name="veryon_memory_prewarm_title">تسخين الذاكرة (Memory Pre-warming)</string>
+    <string name="veryon_memory_prewarm_desc">يلمس كامل ذاكرة اللعبة أثناء التحميل، فتقل توقفات الذاكرة وGC في أول دقائق اللعب. التحميل يطول شوي، ويتخطاه تلقائياً إذا الرام الفاضي قليل.</string>
+    <string name="veryon_gl_batch_title">تقليل حمل أوامر GL</string>
+    <string name="veryon_gl_batch_desc">يفعّل خيارات GL4ES اللي تتخطى فحص الأخطاء وتستخدم حسابات مصفوفات أسرع. يؤثر فقط على عارضات OpenGL ES (GL4ES). تجريبي.</string>
+    <string name="veryon_thermal_title">كاشف الحرارة (Thermal Throttle Detector)</string>
+    <string name="veryon_thermal_desc">يراقب حرارة الجهاز ويخفض دقة العرض قبل ما يبدأ أندرويد بخنق المعالج/الكرت، ويرجعها لما يبرد الجهاز.</string>
+</resources>

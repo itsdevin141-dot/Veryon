@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="veryon_perf_category">Veryon Performance</string>
+    <string name="veryon_dynamic_res_title">Dynamic Resolution Scaling</string>
+    <string name="veryon_dynamic_res_desc">Watches the FPS live: lowers the render resolution when it drops below the target and raises it back when there is headroom. Your Resolution Ratio setting is used as the maximum.</string>
+    <string name="veryon_frame_pacing_title">Frame Pacing Controller</string>
+    <string name="veryon_frame_pacing_desc">Presents frames at an even rhythm instead of as soon as they are ready, reducing micro-stutter even when the average FPS stays the same. Adds a few ms of latency.</string>
+    <string name="veryon_memory_prewarm_title">Memory Pre-warming</string>
+    <string name="veryon_memory_prewarm_desc">Touches the whole game heap while the game loads, so the first minutes of play have fewer page faults and GC stalls. Loading takes slightly longer; skipped automatically if free RAM is low.</string>
+    <string name="veryon_gl_batch_title">GL Call Overhead Optimizer</string>
+    <string name="veryon_gl_batch_desc">Enables GL4ES flags that skip error polling and use faster matrix math. Only affects the OpenGL ES (GL4ES) renderers. Experimental.</string>
+    <string name="veryon_thermal_title">Thermal Throttle Detector</string>
+    <string name="veryon_thermal_desc">Monitors device temperature and lowers the render resolution before Android starts throttling the CPU/GPU. Restores it when the device cools down.</string>
+</resources>

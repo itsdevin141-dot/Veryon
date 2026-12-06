@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black_or_white">#000000</color>
+
+    <!-- Theme Colors - Red (Default) -->
+    <color name="background_app">#1A0A0A</color>
+    <color name="background_app_error">#2D1010</color>
+    <color name="background_overlay">#2A1010</color>
+    <color name="background_status_bar">#0D0000</color>
+    <color name="background_menu_top">#8B0000</color>
+    <color name="background_menu_top_error">#5C0000</color>
+    <color name="background_menu_element">#A50000</color>
+    <color name="background_ripple_effect">#CC0000</color>
+
+    <color name="button_background">#2D1010</color>
+    <color name="button_background_selected">#3D1515</color>
+    <color name="dialog_background">#1A0808</color>
+
+    <color name="menu_bar">#200808</color>
+    <color name="menu_bar_text">#FF6B6B</color>
+    <color name="menu_overlay">#CC1A0505</color>
+    <color name="menu_progress">#CC0000</color>
+
+    <color name="background_item">#CC200505</color>
+    <color name="background_item_selected">#CC3D0A0A</color>
+    <color name="background_item_disabled">#D9FF2222</color>
+    <color name="background_sponsor_intermediate">#CCFF8C00</color>
+    <color name="background_sponsor_advanced">#CCFF4040</color>
+
+    <color name="edit_box_fill">#2D1010</color>
+    <color name="edit_box_fill_selected">#3D1515</color>
+
+    <color name="mod_category_fill">#80CC0000</color>
+    <color name="text_background_fill">#B3200505</color>
+
+    <color name="settings_category">#CC0000</color>
+    <color name="favorite_color">#FF4444</color>
+
+    <color name="icon_color">#FF6B6B</color>
+    <color name="primary_text">#FFE0E0</color>
+
+    <!-- Theme: Red -->
+    <color name="theme_red_bg">#1A0A0A</color>
+    <color name="theme_red_menu_top">#8B0000</color>
+    <color name="theme_red_accent">#CC0000</color>
+    <color name="theme_red_text">#FFE0E0</color>
+
+    <!-- Theme: Yellow -->
+    <color name="theme_yellow_bg">#1A1500</color>
+    <color name="theme_yellow_menu_top">#8B7000</color>
+    <color name="theme_yellow_accent">#CCA000</color>
+    <color name="theme_yellow_text">#FFF5D0</color>
+
+    <!-- Theme: Green -->
+    <color name="theme_green_bg">#0A1A0A</color>
+    <color name="theme_green_menu_top">#006B00</color>
+    <color name="theme_green_accent">#008B00</color>
+    <color name="theme_green_text">#D0FFD0</color>
+
+    <!-- Streamer Mode -->
+    <color name="streamer_overlay_bg">#CC000000</color>
+    <color name="streamer_accent">#CC0000</color>
+</resources>
