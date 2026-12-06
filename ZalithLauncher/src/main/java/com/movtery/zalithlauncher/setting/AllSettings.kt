@@ -161,9 +161,6 @@ class AllSettings {
         val maxDownloadThreads = IntSettingUnit("maxDownloadThreads", 64)
 
         @JvmStatic
-        val launcherTheme = StringSettingUnit("launcherTheme", "system")
-
-        @JvmStatic
         val animation = BooleanSettingUnit("animation", true)
 
         @JvmStatic
@@ -284,12 +281,5 @@ class AllSettings {
         // Screen Recording
         @JvmStatic
         val recordingEnabled = BooleanSettingUnit("recordingEnabled", false)
-
-        // Java-compatible getters
-        @JvmStatic fun getCustomBackgroundPath() = customBackgroundPath
-        @JvmStatic fun getCustomBackgroundType() = customBackgroundType
-        @JvmStatic fun getStreamerModeEnabled() = streamerModeEnabled
-        @JvmStatic fun getStreamerWidgets() = streamerWidgets
-        @JvmStatic fun getLauncherTheme() = launcherTheme
     }
 }
