@@ -14,7 +14,6 @@ import androidx.fragment.app.Fragment
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.ui.theme.ThemeManager
 import java.io.File
-import java.util.UUID
 
 class ThemeSettingsFragment : Fragment() {
 
@@ -22,7 +21,7 @@ class ThemeSettingsFragment : Fragment() {
         const val TAG = "ThemeSettingsFragment"
     }
 
-    private lateinit var rootView: LinearLayout
+    private lateinit var contentLayout: LinearLayout
 
     private val mediaPickerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -43,14 +42,14 @@ class ThemeSettingsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        rootView = LinearLayout(requireContext()).apply {
+        contentLayout = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 24, 24, 24)
             val colors = ThemeManager.getThemeColors()
             setBackgroundColor(colors.background)
         }
         buildUI()
-        return rootView
+        return contentLayout
     }
 
     private fun buildUI() {
@@ -62,7 +61,7 @@ class ThemeSettingsFragment : Fragment() {
             textSize = 22f
             setTextColor(colors.text)
             setPadding(0, 0, 0, 24)
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         // Theme buttons
@@ -97,10 +96,10 @@ class ThemeSettingsFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                     // Refresh
-                    rootView.removeAllViews()
+                    contentLayout.removeAllViews()
                     buildUI()
                 }
-                rootView.addView(this)
+                contentLayout.addView(this)
             }
         }
 
@@ -110,7 +109,7 @@ class ThemeSettingsFragment : Fragment() {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 2
             ).apply { setMargins(0, 16, 0, 16) }
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         // Background section
@@ -119,7 +118,7 @@ class ThemeSettingsFragment : Fragment() {
             textSize = 18f
             setTextColor(colors.text)
             setPadding(0, 0, 0, 12)
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         val currentType = AllSettings.customBackgroundType.getValue()
@@ -131,7 +130,7 @@ class ThemeSettingsFragment : Fragment() {
                 setTextColor(0xFF00CC00.toInt())
                 textSize = 13f
                 setPadding(0, 0, 0, 8)
-                rootView.addView(this)
+                contentLayout.addView(this)
             }
         }
 
@@ -147,7 +146,7 @@ class ThemeSettingsFragment : Fragment() {
                 val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
                 mediaPickerLauncher.launch(intent)
             }
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         Button(requireContext()).apply {
@@ -163,7 +162,7 @@ class ThemeSettingsFragment : Fragment() {
                 intent.type = "video/*"
                 mediaPickerLauncher.launch(intent)
             }
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         if (currentPath.isNotEmpty()) {
@@ -178,10 +177,10 @@ class ThemeSettingsFragment : Fragment() {
                 setOnClickListener {
                     AllSettings.customBackgroundPath.put("").save()
                     AllSettings.customBackgroundType.put("none").save()
-                    rootView.removeAllViews()
+                    contentLayout.removeAllViews()
                     buildUI()
                 }
-                rootView.addView(this)
+                contentLayout.addView(this)
             }
         }
     }
