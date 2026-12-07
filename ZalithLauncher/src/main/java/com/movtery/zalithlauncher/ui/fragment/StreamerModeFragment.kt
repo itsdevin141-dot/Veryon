@@ -24,7 +24,7 @@ class StreamerModeFragment : Fragment() {
         const val TAG = "StreamerModeFragment"
     }
 
-    private lateinit var rootView: LinearLayout
+    private lateinit var contentLayout: LinearLayout
     private lateinit var widgetListContainer: LinearLayout
     private var pendingImageWidgetId: String? = null
 
@@ -55,14 +55,14 @@ class StreamerModeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        rootView = LinearLayout(requireContext()).apply {
+        contentLayout = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 24, 24, 24)
             val colors = ThemeManager.getThemeColors()
             setBackgroundColor(colors.background)
         }
         buildUI()
-        return rootView
+        return contentLayout
     }
 
     private fun buildUI() {
@@ -74,7 +74,7 @@ class StreamerModeFragment : Fragment() {
             textSize = 22f
             setTextColor(colors.text)
             setPadding(0, 0, 0, 16)
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         // Enable toggle
@@ -89,14 +89,14 @@ class StreamerModeFragment : Fragment() {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             enableRow.addView(this)
         }
-        val enableSwitch = Switch(requireContext()).apply {
+        Switch(requireContext()).apply {
             isChecked = AllSettings.streamerModeEnabled.getValue()
             setOnCheckedChangeListener { _, checked ->
                 AllSettings.streamerModeEnabled.put(checked).save()
             }
             enableRow.addView(this)
         }
-        rootView.addView(enableRow)
+        contentLayout.addView(enableRow)
 
         // Divider
         View(requireContext()).apply {
@@ -104,7 +104,7 @@ class StreamerModeFragment : Fragment() {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 2
             ).apply { setMargins(0, 16, 0, 16) }
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         // Add Text Widget button
@@ -117,7 +117,7 @@ class StreamerModeFragment : Fragment() {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { setMargins(0, 0, 0, 12) }
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         // Add Image Widget button
@@ -130,7 +130,7 @@ class StreamerModeFragment : Fragment() {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { setMargins(0, 0, 0, 16) }
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         // Widgets list title
@@ -139,14 +139,14 @@ class StreamerModeFragment : Fragment() {
             textSize = 16f
             setTextColor(colors.text)
             setPadding(0, 0, 0, 8)
-            rootView.addView(this)
+            contentLayout.addView(this)
         }
 
         // Widget list container
         widgetListContainer = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
         }
-        rootView.addView(widgetListContainer)
+        contentLayout.addView(widgetListContainer)
 
         // Load existing widgets
         val existingWidgets = StreamerWidget.parseList(AllSettings.streamerWidgets.getValue())
